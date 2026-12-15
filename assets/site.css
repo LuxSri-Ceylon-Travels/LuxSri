@@ -427,3 +427,10 @@ img[src*="mahesh-with-guests"] { object-position: 50% 8% !important; }
   .rv-foot .btn-ta { width: 100%; justify-content: center; }
   .rv-foot .btn-ta .rv-bubbles { display: none; }
 }
+
+/* Footer legal links + privacy page */
+.legal-links { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; align-items: center; }
+.privacy-body { max-width: 760px; }
+.privacy-body h2 { margin: 2rem 0 .6rem; }
+.privacy-body table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: .6rem 0 1rem; }
+.privacy-body th, .privacy-body td { text-align: left; border-bottom: 1px solid var(--line); padding: .5rem .4rem; vertical-align: top; }
