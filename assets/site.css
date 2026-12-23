@@ -434,3 +434,54 @@ img[src*="mahesh-with-guests"] { object-position: 50% 8% !important; }
 .privacy-body h2 { margin: 2rem 0 .6rem; }
 .privacy-body table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: .6rem 0 1rem; }
 .privacy-body th, .privacy-body td { text-align: left; border-bottom: 1px solid var(--line); padding: .5rem .4rem; vertical-align: top; }
+
+/* Breadcrumbs, tour days, link lists, guide articles */
+.crumbs ol { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; font-size: .85rem; }
+.crumbs li + li::before { content: "/"; margin-right: .4rem; opacity: .6; }
+.crumbs a { color: var(--gold-soft); }
+.day-list { display: grid; gap: 1rem; margin-top: 1rem; }
+.day-card { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: var(--radius); padding: 1.2rem 1.4rem; }
+.day-card h2 { font-size: var(--step-1); margin: 0 0 .5rem; }
+.day-card h2 span { color: var(--gold); }
+.day-card h2::after { display: none; }
+.tour-note { margin-top: 1.5rem; }
+.tours-hub { grid-template-columns: repeat(2, minmax(0, 1fr)); scroll-margin-top: 88px; }
+.tours-hub .tour { scroll-margin-top: 88px; }
+@media (max-width: 900px) { .tours-hub { grid-template-columns: 1fr; } }
+.link-list { display: grid; gap: .5rem; padding-left: 1.1rem; margin: .8rem 0; }
+.link-list a { font-weight: 600; }
+.cta { display: grid; gap: .9rem; justify-items: start; max-width: 720px; }
+.prose { max-width: 760px; }
+.prose h2 { margin: 2rem 0 .7rem; font-size: var(--step-2); }
+.prose h3 { margin: 1.4rem 0 .5rem; }
+.prose p { margin-bottom: 1rem; }
+.prose ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+.author { display: flex; gap: 1.2rem; align-items: flex-start; background: var(--sand); border-radius: var(--radius); padding: 1.4rem; margin-top: 2.5rem; }
+.author img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; flex: none; }
+.author p { font-size: .95rem; margin-bottom: .6rem; }
+@media (max-width: 560px) { .author { flex-direction: column; } }
+
+.gallery-group + .gallery-group { margin-top: 2.5rem; }
+.gallery-group h2 { margin-bottom: 1rem; }
+.gallery figcaption p { margin: .3rem 0; color: var(--muted); }
+.gallery figcaption a { font-weight: 600; font-size: .88rem; }
+.split-top { align-items: start; }
+.landing-copy h2 { margin-top: 1.5rem; }
+.landing-copy h2:first-child { margin-top: 0; }
+.tour-intro { align-self: center; }
+.page-hero a:not(.btn), .hero a:not(.btn) { color: inherit; }
+.page-hero p a:not(.btn) { color: #fff; text-decoration: underline; }
+.foot-grid { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; }
+@media (max-width: 920px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .foot-grid { grid-template-columns: 1fr; } }
+/* Seven menu items need the collapsed menu on narrower screens */
+@media (min-width: 1181px) { .nav { gap: 1.1rem; } .nav a { font-size: .9rem; } }
+@media (max-width: 1180px) {
+  .nav-toggle { display: inline-block; }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--forest); flex-direction: column; align-items: stretch; gap: 0; padding: .5rem max(20px, env(safe-area-inset-left, 0px)) 1.25rem; border-top: 1px solid rgba(255,255,255,.1); max-height: calc(100vh - 68px); overflow-y: auto; }
+  .nav.open { display: flex; }
+  .nav a { padding: .8rem 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .nav a[aria-current="page"] { box-shadow: none; }
+  .nav .btn { margin-top: .9rem; justify-content: center; }
+}
+
