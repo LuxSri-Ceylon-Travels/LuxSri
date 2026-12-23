@@ -9,6 +9,16 @@ if (toggle && nav) {
   });
 }
 
+// Google Analytics enquiry events (marked as key events in GA4)
+const track = (name) => { if (typeof window.gtag === "function") window.gtag("event", name, { page_path: location.pathname }); };
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a[href]");
+  if (!a) return;
+  const h = a.getAttribute("href");
+  if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h)) track("whatsapp_click");
+  else if (h.startsWith("tel:")) track("phone_click");
+});
+
 // Footer year
 document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
@@ -37,6 +47,7 @@ if (form) {
     if (via === "whatsapp") {
       const text = ["Hi Mahesh, I'd like to plan a Sri Lanka trip.", ...summary(f)].join("\n");
       const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+      track("whatsapp_click");
       const w = window.open(url, "_blank");
       if (w) w.opener = null; else window.location.href = url;
       return;
@@ -66,6 +77,7 @@ if (form) {
       const r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
       const res = await r.json();
       if (!res.success) throw new Error(res.message || "Send failed");
+      track("booking_form_submit");
       form.reset();
       say("Thank you! Your request is on its way. Mahesh will reply by email, usually within a day.", true);
     } catch (err) {
